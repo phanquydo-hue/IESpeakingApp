@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Pro Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Bright Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-luxury-primary {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-luxury-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            filter: brightness(1.05);
+        }
+
+        .btn-luxury-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            color: #0369a1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-luxury-secondary:hover {
+            background: white;
+            border-color: #0ea5e9;
+        }
+
+        /* Brighter Decorative Blobs */
+        .blob {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(186, 230, 253, 0.5) 0%, rgba(14, 165, 233, 0.1) 70%);
+            filter: blur(60px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hidden-screen {
+            display: none;
+        }
+
+        .timer-circle {
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.01); }
+        }
+        .examiner-avatar {
+            animation: subtle-float 5s infinite ease-in-out;
+            background: linear-gradient(135deg, #ffffff, #f1f5f9);
+        }
+
+        .speaking-ring {
+            box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+            animation: pulse-sky 1.5s infinite;
+        }
+
+        @keyframes pulse-sky {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+
+        textarea, input, select {
+            background: white !important;
+            border: 1.5px solid #e2e8f0 !important;
+            color: #334155 !important;
+        }
+
+        textarea:focus, input:focus, select:focus {
+            border-color: #0ea5e9 !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex items-center justify-center min-h-screen">
+    <!-- Background Illustrations -->
+    <div class="blob top-[-15%] left-[-10%]"></div>
+    <div class="blob bottom-[-15%] right-[-10%]"></div>
+
+    <div id="app" class="max-w-3xl w-full z-10">
+        <!-- SETUP SCREEN -->
+        <div id="setup-screen" class="glass-card p-8 md:p-10">
+            <div class="flex flex-col items-center mb-10">
+                <div class="w-20 h-20 bg-sky-100 rounded-3xl flex items-center justify-center mb-4 shadow-sm">
+                    <svg class="w-12 h-12 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-extrabold text-center tracking-tight text-slate-800">
+                    IELTS Speaking Coach
+                </h1>
+                <p class="text-sky-600 font-semibold mt-2 uppercase tracking-widest text-xs">Master Part 1 Reflections</p>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block font-bold mb-3 text-slate-600 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-sky-500" fill="currentColor" viewBox="0 0 20 20"><path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"></path><path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"></path></svg>
+                    Question List (One per line):
+                </label>
+                <textarea id="question-input" rows="5" class="w-full p-4 rounded-2xl transition placeholder-slate-400" placeholder="Type or paste your questions here...
+Example:
+Tell me about your home.
+Do you like to travel?"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block font-bold mb-2 text-slate-600">Total Questions:</label>
+                    <input type="number" id="question-count" value="5" min="1" class="w-full p-4 rounded-2xl">
+                </div>
+                <div>
+                    <label class="block font-bold mb-2 text-slate-600">Practice Mode:</label>
+                    <select id="order-mode" class="w-full p-4 rounded-2xl appearance-none cursor-pointer">
+                        <option value="sequence">Sequential Order</option>
+                        <option value="shuffle">Random Shuffle</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="startSession()" class="w-full btn-luxury-primary text-white font-bold py-5 rounded-3xl text-xl uppercase tracking-wider transition-all">
+                Start Practice Session
+            </button>
+        </div>
+
+        <!-- PRACTICE SCREEN -->
+        <div id="practice-screen" class="glass-card p-8 md:p-10 hidden-screen relative">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center gap-3 bg-sky-50 px-4 py-2 rounded-2xl border border-sky-100">
+                    <div class="w-2.5 h-2.5 bg-sky-500 rounded-full animate-pulse"></div>
+                    <span id="progress-text" class="text-sky-700 font-bold tracking-wider text-sm">QUESTION 1 OF 5</span>
+                </div>
+                <button onclick="endSession()" class="text-slate-400 hover:text-red-500 transition-colors p-2 hover:bg-red-50 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center mb-8">
+                <!-- Examiner Avatar -->
+                <div id="avatar-container" class="w-44 h-44 rounded-full flex items-center justify-center mb-8 relative examiner-avatar border-4 border-white shadow-xl">
+                    <svg viewBox="0 0 24 24" class="w-24 h-24 text-sky-400" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                    <div class="absolute bottom-2 right-2 bg-sky-500 rounded-full p-2.5 border-4 border-white shadow-lg">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Timer Section -->
+                <div class="flex flex-col items-center gap-3 mb-8">
+                    <div class="relative w-36 h-36">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="72" cy="72" r="64" stroke="#f1f5f9" stroke-width="10" fill="transparent" />
+                            <circle id="timer-progress" cx="72" cy="72" r="64" stroke="#0ea5e9" stroke-width="10" fill="transparent" 
+                                    stroke-dasharray="402" stroke-dashoffset="0" class="timer-circle" />
+                        </svg>
+                        <div id="timer-text" class="absolute inset-0 flex items-center justify-center font-bold text-5xl text-slate-800">40</div>
+                    </div>
+                    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold">Time to Answer</p>
+                </div>
+
+                <!-- Question Text -->
+                <div id="question-display" class="text-center max-w-xl">
+                    <button id="toggle-text-btn" onclick="toggleQuestionText()" class="group flex items-center gap-2 mx-auto text-sm font-bold text-sky-600 hover:text-sky-700 transition mb-4 bg-sky-50 px-4 py-2 rounded-full">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        <span>Show Question Text</span>
+                    </button>
+                    <p id="current-question-text" class="text-2xl md:text-3xl font-bold text-slate-800 hidden leading-tight px-4">
+                        "Loading Question..."
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-5 mt-10">
+                <button onclick="skipQuestion()" class="btn-luxury-secondary font-bold py-5 rounded-3xl flex items-center justify-center gap-2 shadow-sm">
+                    Skip Question
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" class="btn-luxury-primary text-white font-bold py-5 rounded-3xl flex items-center justify-center gap-2 shadow-lg">
+                    Next Question
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card p-12 hidden-screen text-center">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border-4 border-white">
+                <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-4">Practice Complete!</h2>
+            <p class="text-slate-500 text-lg mb-10">Great job! You've finished all questions in this session. Keep up the consistent effort to sharpen your fluency.</p>
+            <button onclick="resetApp()" class="btn-luxury-primary text-white font-bold py-5 px-16 rounded-3xl shadow-xl hover:scale-105 transition-transform">
+                Start New Session
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Core Logic ---
+        let currentIndex = 0;
+        let timerInterval;
+        let timeLeft = 40;
+        const totalTime = 40;
+        let isTextVisible = false;
+        let sessionQuestions = [];
+
+        const setupScreen = document.getElementById('setup-screen');
+        const practiceScreen = document.getElementById('practice-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const timerText = document.getElementById('timer-text');
+        const timerProgress = document.getElementById('timer-progress');
+        const questionTextElement = document.getElementById('current-question-text');
+        const progressText = document.getElementById('progress-text');
+        const toggleBtn = document.getElementById('toggle-text-btn');
+        const avatarContainer = document.getElementById('avatar-container');
+
+        // Text-to-Speech Engine
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9; 
+            
+            const voices = window.speechSynthesis.getVoices();
+            // Try to find a high-quality voice
+            const preferredVoice = voices.find(v => v.name.includes('Premium') || v.name.includes('Google US English') || v.name.includes('Samantha'));
+            if (preferredVoice) utterance.voice = preferredVoice;
+
+            utterance.onstart = () => avatarContainer.classList.add('speaking-ring');
+            utterance.onend = () => avatarContainer.classList.remove('speaking-ring');
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function startSession() {
+            const rawInput = document.getElementById('question-input').value.trim();
+            if (!rawInput) {
+                alert("Please enter at least one question to start.");
+                return;
+            }
+
+            const allQuestions = rawInput.split('\n').filter(q => q.trim() !== "");
+            const countInput = parseInt(document.getElementById('question-count').value);
+            const count = isNaN(countInput) || countInput < 1 ? allQuestions.length : countInput;
+            const mode = document.getElementById('order-mode').value;
+
+            let pool = [...allQuestions];
+            if (mode === 'shuffle') {
+                pool.sort(() => Math.random() - 0.5);
+            }
+
+            sessionQuestions = pool.slice(0, count);
+            currentIndex = 0;
+
+            setupScreen.classList.add('hidden-screen');
+            practiceScreen.classList.remove('hidden-screen');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentIndex >= sessionQuestions.length) {
+                showSessionResult();
+                return;
+            }
+
+            const currentQ = sessionQuestions[currentIndex];
+            questionTextElement.innerText = `"${currentQ}"`;
+            progressText.innerText = `QUESTION ${currentIndex + 1} OF ${sessionQuestions.length}`;
+            
+            // Text visibility check
+            if (!isTextVisible) {
+                questionTextElement.classList.add('hidden');
+                toggleBtn.querySelector('span').innerText = "Show Question Text";
+            } else {
+                questionTextElement.classList.remove('hidden');
+                toggleBtn.querySelector('span').innerText = "Hide Question Text";
+            }
+
+            speak(currentQ);
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = totalTime;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            timerText.innerText = timeLeft;
+            const circleLength = 402; // 2 * PI * r (64)
+            const offset = circleLength - (timeLeft / totalTime) * circleLength;
+            timerProgress.style.strokeDashoffset = offset;
+
+            if (timeLeft <= 10) {
+                timerProgress.style.stroke = "#f43f5e"; // Rose 500
+                timerText.classList.add('text-rose-500');
+            } else {
+                timerProgress.style.stroke = "#0ea5e9"; // Sky 500
+                timerText.classList.remove('text-rose-500');
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < sessionQuestions.length) {
+                showQuestion();
+            } else {
+                showSessionResult();
+            }
+        }
+
+        function skipQuestion() {
+            nextQuestion();
+        }
+
+        function toggleQuestionText() {
+            isTextVisible = !isTextVisible;
+            if (isTextVisible) {
+                questionTextElement.classList.remove('hidden');
+                toggleBtn.querySelector('span').innerText = "Hide Question Text";
+            } else {
+                questionTextElement.classList.add('hidden');
+                toggleBtn.querySelector('span').innerText = "Show Question Text";
+            }
+        }
+
+        function showSessionResult() {
+            clearInterval(timerInterval);
+            practiceScreen.classList.add('hidden-screen');
+            resultScreen.classList.remove('hidden-screen');
+        }
+
+        function endSession() {
+            if (confirm("Are you sure you want to end this session?")) {
+                clearInterval(timerInterval);
+                window.speechSynthesis.cancel();
+                resetApp();
+            }
+        }
+
+        function resetApp() {
+            resultScreen.classList.add('hidden-screen');
+            practiceScreen.classList.add('hidden-screen');
+            setupScreen.classList.remove('hidden-screen');
+            currentIndex = 0;
+            isTextVisible = false;
+        }
+
+        // Initialize speech synthesis voices
+        window.speechSynthesis.onvoiceschanged = () => {};
+    </script>
+</body>
+</html>
